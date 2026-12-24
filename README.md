@@ -27,6 +27,8 @@ Customer churn prediction system combining a **Kotlin Android client** with a **
 
 ## Run Backend Locally
 ```cmd
-cd /d "D:\MCA\sem_3\MinorProject\Backup"
+cd ChurnInsight\backend
+python -m venv .venv
 .venv\Scripts\activate
+pip install -r requirements.txt
 python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload

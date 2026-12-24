@@ -18,15 +18,15 @@ Customer churn prediction system combining a **Kotlin Android client** with a **
 ## API Endpoints
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/` | API running message |
-| `GET` | `/health` | Service health check |
-| `GET` | `/models` | Available models & explanation method |
+| `GET` | `/` | Home / API running message |
+| `GET` | `/health` | Health check |
+| `GET` | `/models` | List available models & explanation method |
+| `GET` | `/customers/suggestions` | Customer ID suggestions for autocomplete |
+| `GET` | `/customers/{customer_id}` | Fetch customer details by ID |
 | `POST` | `/predict` | Predict churn probability, SHAP factors (Random Forest only), and retention suggestions |
 
 ## Run Backend Locally
-```bash
-cd backend
-python -m venv .venv
+```cmd
+cd /d "D:\MCA\sem_3\MinorProject\Backup"
 .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
